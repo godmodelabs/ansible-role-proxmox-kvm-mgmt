@@ -13,7 +13,9 @@ global:
   api_host: '{{ global_api_host }}'
   api_password: '{{ credentials.password if credentials.get("password") else lookup("env","PROXMOX_PASSWORD") }}'
   api_user: '{{ credentials.username if credentials.get("username") else lookup("env","PROXMOX_USER") }}'
-  args: '-serial unix:/var/run/qemu-server/<vmid>.serial,server,nowait'
+  # Raw QEMU arguments. The old default '-serial unix:/var/run/qemu-server/<vmid>.serial'
+  # was broken: Proxmox does not replace <vmid>, so all VMs on a node shared one socket.
+  args: ''
   autostart: 'no'
   balloon: '0'
   bios: ''
@@ -65,7 +67,9 @@ global:
   scsi: ''
   # virtio-scsi-pci for better performance
   scsihw: 'virtio-scsi-pci'
-  serial: ''
+  # Serial console as a Proxmox socket (qm terminal <vmid>, xterm.js in the web UI)
+  serial:
+    serial0: 'socket'
   shares: ''
   skiplock: ''
   smbios: ''
